@@ -2,8 +2,7 @@
 
 [![CI](https://github.com/marchikx/solura-ai-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/marchikx/solura-ai-bot/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-Small, layered Telegram assistant powered by Google Gemini with persistent chat history in SQLite.  
-Built as an AI-augmented backend project (Cursor + LLMs) and then refactored and hardened for portfolio use.
+Small, layered Telegram assistant powered by Google Gemini with persistent chat history in SQLite.
 
 ## Demo
 
@@ -24,7 +23,7 @@ Built as an AI-augmented backend project (Cursor + LLMs) and then refactored and
 
 ## Trade-offs
 
-- **SQLite memory** — simple ops for a portfolio bot; not multi-instance HA without external DB.
+- **SQLite memory** — simple ops for a single-instance bot; not multi-instance HA without external DB.
 - **Gemini via env** — easy swap of model/key; vendor lock-in to Google unless you replace `llm.py`.
 - **Long polling Telegram** — no webhook server required locally; production often prefers webhook + HTTPS.
 
@@ -62,7 +61,7 @@ This layout makes it easy to:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/solura-ai-bot.git
+git clone https://github.com/marchikx/solura-ai-bot.git
 cd solura-ai-bot
 ```
 
@@ -167,22 +166,10 @@ If a required variable is missing, the bot and helper scripts fail with a **clea
   - Run locally with `.env`.
   - Deploy to production via Docker/Kubernetes/CI by injecting env vars.
 
-For a portfolio or open-source setup:
+For an open-source setup:
 
 - Commit only `.env.example` with placeholder values.
 - Never paste real keys into code, README, or commit messages.
-
----
-
-## AI-Augmented Development Notes
-
-This project was refactored using an AI-augmented workflow (Cursor + LLMs) and then manually reviewed:
-
-- **Architecture first** – split into config, DB, LLM client, and Telegram adapter before touching code.
-- **Security by design** – secrets are strictly env-based; local DB and env files are excluded from git.
-- **Operational clarity** – dedicated healthcheck script (`test_api.py`) and explicit logging configuration.
-
-The goal is to demonstrate how I combine LLM tooling with traditional backend practices (SQLite schema, error handling, logging) to get both **speed** and **control**.
 
 ---
 
@@ -215,20 +202,6 @@ These are intentional next steps that would turn this into a more full-featured 
    - Make it easy to spin up separate, branded bots (per small business) by just changing `.env` or a `config.yaml`.
 
 ---
-
-## How to Use This in Your Portfolio
-
-- The repository is structured similarly to my other production-style projects:
-  - Clear entrypoint (`bot.py`).
-  - Explicit dependencies (`requirements.txt`).
-  - Strict secret handling (`.env.example` + `.gitignore`).
-  - Minimal but practical tooling (`test_api.py`, `list_models.py`).
-- It showcases:
-  - Telegram + LLM integration.
-  - Persistent memory via SQLite.
-  - Clean separation of concerns suitable for extension into a multi-channel AI assistant.
-
-You can point technical leads directly to this repo as a compact but realistic example of how you structure AI-powered backend services.
 
 ## Tests
 
